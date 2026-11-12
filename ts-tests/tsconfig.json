@@ -6,6 +6,7 @@
     "noEmit": true,
   },
   "files": [
-    "index"
+    "index",
+    "configs"
   ]
 }

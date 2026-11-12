@@ -3,6 +3,7 @@
 // Definitions by: Nico Zelaya <https://github.com/NicoZelaya/>
 
 /// <reference path="./splitio.d.ts" />
+import * as C from './configs';
 
 export = JsSdk;
 
@@ -25,4 +26,13 @@ declare namespace JsSdk {
    * For more information read the corresponding article: @see {@link https://developer.harness.io/docs/feature-management-experimentation/sdks-and-infrastructure/client-side-sdks/javascript-sdk/#configuration}
    */
   export function SplitFactory(settings: SplitIO.IBrowserSettings): SplitIO.IBrowserSDK;
+
+  /**
+   * Hand-written Configs SDK types (ConfigsClientSettings, Config, AiConfig, ...), module-scoped to avoid colliding with `SplitIO`.
+   */
+  export import Configs = C;
+  export import ConfigsClient = C.ConfigsClient;
+  export import LlmCallParser = C.LlmCallParser;
+  export import createConfigsClient = C.createConfigsClient;
+  export import whenReady = C.whenReady;
 }
