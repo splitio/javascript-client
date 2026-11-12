@@ -36,3 +36,27 @@ tape('forbidden-modules: CLI exits 1 on bad fixture and 0 on good one', assert =
   assert.equal(run('good-bundle.js').status, 0);
   assert.end();
 });
+
+tape('forbidden-modules: CLI directory expansion only scans .js files', assert => {
+  const { spawnSync } = require('child_process');
+  const fs = require('fs');
+  const os = require('os');
+  const cli = path.join(__dirname, 'check-forbidden-modules.js');
+  const run = d => spawnSync(process.execPath, [cli, d], { encoding: 'utf8' });
+  const mk = () => fs.mkdtempSync(path.join(os.tmpdir(), 'cfm-'));
+  const dirs = [mk(), mk(), mk()];
+  try {
+    fs.writeFileSync(path.join(dirs[0], 'bad.js'), "require('node-fetch');");
+    assert.equal(run(dirs[0]).status, 1, 'bad .js in dir fails');
+
+    fs.writeFileSync(path.join(dirs[1], 'bad.txt'), "require('node-fetch');");
+    fs.writeFileSync(path.join(dirs[1], 'bad.jsx'), "require('node-fetch');");
+    fs.writeFileSync(path.join(dirs[1], 'good.js'), 'module.exports = 1;');
+    assert.equal(run(dirs[1]).status, 0, 'non-.js files ignored');
+
+    assert.equal(run(dirs[2]).status, 2, 'empty dir exits 2');
+  } finally {
+    dirs.forEach(d => fs.rmSync(d, { recursive: true, force: true }));
+  }
+  assert.end();
+});
