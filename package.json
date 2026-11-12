@@ -38,6 +38,7 @@
     "node": ">=14.0.0"
   },
   "dependencies": {
+    "@splitsoftware/configs": "file:/tmp/splitsoftware-configs-1.0.0-beta4.tgz",
     "@splitsoftware/splitio-commons": "2.13.1",
     "bloom-filters": "^3.0.4",
     "ioredis": "^4.28.0 || ^5.0.0 || ^6.0.0",
