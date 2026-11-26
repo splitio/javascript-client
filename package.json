@@ -1,6 +1,6 @@
 {
   "name": "@splitsoftware/splitio",
-  "version": "11.12.0",
+  "version": "11.12.1",
   "description": "Split SDK",
   "files": [
     "README.md",
@@ -34,6 +34,30 @@
   "main": "cjs/index.js",
   "module": "esm/index.js",
   "types": "types",
+  "exports": {
+    ".": {
+      "types": "./types/index.d.ts",
+      "module": "./esm/index.js",
+      "import": "./cjs/index.js",
+      "default": "./cjs/index.js"
+    },
+    "./client": {
+      "types": "./types/client/index.d.ts",
+      "module": "./esm/factory/browser.js",
+      "import": "./cjs/factory/browser.js",
+      "default": "./cjs/factory/browser.js"
+    },
+    "./server": {
+      "types": "./types/server/index.d.ts",
+      "module": "./esm/factory/node.js",
+      "import": "./cjs/factory/node.js",
+      "default": "./cjs/factory/node.js"
+    },
+    "./package.json": "./package.json",
+    "./types/*.d.ts": "./types/*.d.ts",
+    "./types/*": "./types/*.d.ts",
+    "./*": "./*"
+  },
   "engines": {
     "node": ">=14.0.0"
   },
@@ -81,7 +105,7 @@
     "postbuild-esm": "cross-env NODE_ENV=esm node scripts/copy.packages.json.js && ./scripts/build_esm_replace_imports.sh",
     "build-umd:stats": "webpack --progress --env production --json > ./stats/stat_results.json",
     "build-cjs": "rimraf cjs && tsc -outDir cjs -m CommonJS",
-    "postbuild-cjs": "cross-env NODE_ENV=cjs node scripts/copy.packages.json.js && ./scripts/build_cjs_replace_imports.sh",
+    "postbuild-cjs": "cross-env NODE_ENV=cjs node scripts/copy.packages.json.js && ./scripts/build_cjs_replace_imports.sh && node scripts/check_module_imports.js",
     "build-umd": "rimraf umd && webpack --config webpack.dev.js --env branch=$BUILD_BRANCH && webpack --config webpack.prod.js --env branch=$BUILD_BRANCH && ./scripts/clean_umd_build.sh",
     "build:npm": "npm run build-cjs && npm run build-esm",
     "build": "npm run build-cjs && npm run build-esm && npm run build-umd",
