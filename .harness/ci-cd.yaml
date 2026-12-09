@@ -126,7 +126,7 @@ pipeline:
                   identifier: npm_test_node
                   spec:
                     shell: Bash
-                    command: npx --yes c8 --reporter=lcov --reports-dir=coverage npm run test-node
+                    command: npx c8 --reporter=lcov --reports-dir=coverage npm run test-node
               - step:
                   name: harnessCoverage
                   identifier: harnessCoverage
