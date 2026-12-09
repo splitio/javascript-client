@@ -45,11 +45,11 @@ Built on top of `@splitsoftware/splitio-commons` for shared modules (evaluator, 
 - **Branch naming**: `FME-12345-short-description` when a Jira ticket exists, otherwise
   `fix-short-description` / `short-description` (kebab-case).
 - **Commit format**: short imperative sentence, e.g. `Fall back to polling when auth returns streaming disabled`,
-  or prefix with type and ticket: `fix: [FME-12345]: Fall back to polling when auth returns streaming disabled` (types: `feat|fix|techdebt|hotfixpreqa|chore`).
-- **PR title format (required)**: PR title must follow the expected format: `<type>: [FME-123]: <Description>`
+  or prefix with type and ticket: `fix: [FME-12345]: Fall back to polling when auth returns streaming disabled` (same types as PR titles, below).
+- **PR title format (required)**: PR title must follow the format `<type>: [FME-123]: <Description>`. CI validates it against `^(\[feat]|\[fix]|\[techdebt]|\[hotfixpreqa]|feat|fix|techdebt|hotfixpreqa|chore|ops|docs):\s*\[(PROJECTS)-[0-9]+]\s*:` and fails the check if it doesn't match.
   - Example: `feat: [FME-100]: Add new dashboard endpoint`
-  - If no Jira ticket is associated, use `[FME]` instead (e.g. `feat: [FME]: Add streaming support to client-side API`).
-  - Valid types: `feat`, `fix`, `techdebt`, `hotfixpreqa`, `chore`
+  - Valid types: `feat`, `fix`, `techdebt`, `hotfixpreqa`, `chore`, `ops`, `docs`. Any other type, such as `test`, `refactor`, `perf` or `build`, fails the check. Use `chore` for test-only or tooling changes.
+  - A Jira ticket number is required: `[FME]` without a number fails the check.
 - **Branching model (GitFlow)**:
   - `main`: stable release history. Every stable release is tagged with its version, but not every commit on
     `main` maps to a release (e.g. chores on metadata or CI files have no tag).
