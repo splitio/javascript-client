@@ -1,3 +1,6 @@
+11.12.2 (December 9, 2026)
+ - Updated @splitsoftware/splitio-commons package to version 2.13.2, which updated the 'LOCALSTORAGE' storage with a custom `wrapper` to skip persisting the cache when there are no changes, reducing work on page load for large caches (e.g., IndexedDB or AsyncStorage wrappers).
+
 11.12.1 (October 7, 2026)
  - Updated @splitsoftware/splitio-commons package to version 2.13.1, which updated the 'LOCALSTORAGE' storage to batch the writes of flag sets and traffic type/segment counters when storing feature flags, reducing storage update times and the time to SDK_READY event.
 
