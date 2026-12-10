@@ -62,7 +62,7 @@
     "node": ">=14.0.0"
   },
   "dependencies": {
-    "@splitsoftware/splitio-commons": "3.3.2",
+    "@splitsoftware/splitio-commons": "3.4.0",
     "bloom-filters": "^3.0.4",
     "ioredis": "^4.28.0 || ^5.0.0 || ^6.0.0",
     "js-yaml": "^4.2.0",
