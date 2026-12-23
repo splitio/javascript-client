@@ -10,11 +10,13 @@ import { DEFAULT_CACHE_EXPIRATION_IN_MILLIS, alwaysOnSplitInverted, splitDeclara
 
 const customWrapper = (() => {
   let cache = {};
+  let setItemCalls = 0;
   return {
     getItem(key) {
       return Promise.resolve(cache[key] || null);
     },
     setItem(key, value) {
+      setItemCalls++;
       cache[key] = value;
       return Promise.resolve();
     },
@@ -29,6 +31,9 @@ const customWrapper = (() => {
     },
     getCache() {
       return cache;
+    },
+    getSetItemCalls() {
+      return setItemCalls;
     }
   };
 })();
@@ -374,6 +379,7 @@ export default function (fetchMock, assert) {
     // Start again with cached data and lastClear item within the last 24 hours -> no cache cleanup
     console.log.resetHistory();
     fetchMock.getOnce(testUrls.sdk + '/splitChanges?s=1.3&since=1457552620999&rbSince=-1', { status: 200, body: splitChangesMock2 });
+    const setItemCalls = customWrapper.getSetItemCalls();
 
     splitio = SplitFactory(clearOnInitConfig);
     client = splitio.client();
@@ -383,6 +389,9 @@ export default function (fetchMock, assert) {
 
     t.equal(manager.names().sort().length, 36, 'active splits should be present for evaluation');
     t.false(console.log.calledWithMatch('clearOnInit was set and cache was not cleared in the last 24 hours. Cleaning up cache'), 'It should log a message about cleaning up cache');
+
+    await client.whenReady();
+    t.equal(customWrapper.getSetItemCalls(), setItemCalls, 'It should not write to the storage wrapper if the synchronization has no changes');
 
     await splitio.destroy();
 
