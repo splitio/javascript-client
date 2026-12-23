@@ -1,5 +1,14 @@
-11.13.0 (TBD)
- - Added `exports` field to package.json to support native ESM `import` of the `@splitsoftware/splitio/client` and `@splitsoftware/splitio/server` entry points in Node.js.
+11.13.0 (December 28, 2026)
+ - Added `exports` field to package.json to support native ESM imports (e.g., from `.mjs` or `.mts` files) of the `@splitsoftware/splitio`, `@splitsoftware/splitio/client` and `@splitsoftware/splitio/server` entry points in Node.js.
+ - Updated @splitsoftware/splitio-commons package to version 3.4.1, which:
+    - updates the `LOCALSTORAGE` storage to omit default values when persisting feature flag definitions and rule-based segments, reducing the cache size by around 40% and the time to load it on SDK initialization. Existing caches remain valid and are compacted as definitions are updated.
+    - updates the polling flow in Node.js (server-side) to fetch segments referenced by new or updated feature flags immediately, as in streaming mode, instead of waiting for the next segments polling cycle.
+    - updates single sync and streaming modes to retry failed fetches with backoff, so that the SDK recovers without waiting for a push notification or a reconnection.
+    - removes the misleading warning log 'No listeners for SDK_READY event detected', since users can use the `whenReady` method to wait for the SDK to be ready.
+    - fixes the SDK_UPDATE event in localhost mode, which is now emitted with the correct list of names of the updated or removed feature flags.
+    - fixes the SDK_UPDATE event emitted on SPLIT_KILL notifications, which now carries the metadata with the name of the killed feature flag, and is no longer emitted a second time when the subsequent fetch returns the already killed feature flag.
+    - fixes segment synchronization in Node.js (server-side) to skip segments whose fetch returns 404 (e.g., deleted segments), so that the SDK_UPDATE event is emitted when other segments are updated.
+    - fixes streaming to not schedule a reconnection nor fall back to polling on retryable errors after the SDK is destroyed.
 
 11.12.2 (December 9, 2026)
  - Updated @splitsoftware/splitio-commons package to version 2.13.2, which updated the 'LOCALSTORAGE' storage with a custom `wrapper` to skip persisting the cache when there are no changes, reducing work on page load for large caches (e.g., IndexedDB or AsyncStorage wrappers).
