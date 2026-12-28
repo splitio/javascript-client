@@ -180,7 +180,7 @@ export default function (config, fetchMock, assert) {
       attr: 9
     }), 'off');
 
-    // This split depends on Split hierarchical_dep_hierarchical which depends on a split that always retuns 'on'
+    // This split depends on Split hierarchical_dep_hierarchical which depends on a split that always returns 'on'
     assert.equal(client.getTreatment('hierarchical_splits_test'), 'on');
 
     // This split has a traffic allocation of 1 (lowest) and the key we're using also returns the lowest bucket for TA (1)
