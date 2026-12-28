@@ -1,3 +1,6 @@
+11.13.1 (XXX XX, 2027)
+ - Bugfix - Fixed localhost mode in Node.js (server-side) to keep the current feature flags when the mock file cannot be read or contains malformed YAML, instead of removing them. A valid empty mock file still removes all feature flags.
+
 11.13.0 (December 28, 2026)
  - Added `exports` field to package.json to support native ESM imports (e.g., from `.mjs` or `.mts` files) of the `@splitsoftware/splitio`, `@splitsoftware/splitio/client` and `@splitsoftware/splitio/server` entry points in Node.js.
  - Updated @splitsoftware/splitio-commons package to version 3.4.1, which:
