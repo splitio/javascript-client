@@ -77,7 +77,7 @@ export function splitsParserFromFileFactory() {
     } catch (e) {
       log.error(e && e.message);
 
-      return {};
+      return false;
     }
 
     if (data === previousMock) return false;
@@ -121,7 +121,7 @@ export function splitsParserFromFileFactory() {
     } catch (e) {
       log.error(e);
 
-      return {};
+      return false;
     }
 
     // Each entry will be mapped to a condition, but we'll also keep the configurations map.
@@ -169,7 +169,7 @@ export function splitsParserFromFileFactory() {
       mockData = readYAMLConfigFile(log, filePath);
     }
 
-    // The file content was not modified since the last call
+    // The file content was not modified since the last call, or it could not be read or parsed
     if (mockData === false) return {};
 
     return definitionChangesBuilder(mockData);
