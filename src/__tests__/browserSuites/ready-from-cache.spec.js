@@ -67,20 +67,18 @@ export const alwaysOnSplitInverted = JSON.stringify({
   ]
 });
 
+// Feature flag definitions without default values (e.g., `status: 'ACTIVE'`), which are omitted for cache size reduction when persisted in localStorage
 export const splitDeclarations = {
   p1__split: {
     'name': 'p1__split',
-    'status': 'ACTIVE',
     'conditions': []
   },
   p2__split: {
     'name': 'p2__split',
-    'status': 'ACTIVE',
     'conditions': []
   },
   p3__split: {
     'name': 'p3__split',
-    'status': 'ACTIVE',
     'conditions': []
   },
 };

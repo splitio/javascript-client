@@ -103,5 +103,7 @@ tape('## Node.js - E2E CI Tests ##', async function (assert) {
   // @TODO remove when dropping support for Split Proxy v5.10.0 or below
   assert.test('E2E / Proxy fallback', proxyFallbackSuite.bind(null, fetchMock));
 
+  // @TODO Add E2E coverage for dereferenced segments (do not fetch or deregister on 404) and are fetched from scratch when referenced again.
+
   assert.end();
 });
