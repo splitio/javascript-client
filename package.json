@@ -54,6 +54,9 @@
       "default": "./cjs/factory/node.js"
     },
     "./package.json": "./package.json",
+    "./types": "./types/index.d.ts",
+    "./types/client": "./types/client/index.d.ts",
+    "./types/server": "./types/server/index.d.ts",
     "./types/*.d.ts": "./types/*.d.ts",
     "./types/*": "./types/*.d.ts",
     "./cjs/*.js": "./cjs/*.js",
