@@ -11,6 +11,6 @@ module.exports = env => merge(common, {
   },
   performance: {
     hints: 'error', // build fails if asset size exceeded
-    maxAssetSize: 148489 // 145KiB size limit
+    maxAssetSize: 145 * 1024 // 145 KiB (148480 bytes) size limit
   }
 });

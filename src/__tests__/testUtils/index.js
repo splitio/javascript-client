@@ -47,7 +47,7 @@ const telemetryEndpointMatcher = /^\/v1\/(metrics|keys)\/(config|usage|ss|cs)/;
 const eventsEndpointMatcher = /^\/(testImpressions|metrics|events)/;
 const authEndpointMatcher = /^\/(v2|v3)\/auth/;
 const streamingEndpointMatcher = /^\/(sse|event-stream)/;
-const configsEndpointMatcher = /^\/v1\/(configs|segmentChanges)/;
+const configsEndpointMatcher = /^\/v1\/configs/;
 
 /**
  * Switch URLs servers based on target.
